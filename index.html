@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cek Nilai PSAS Dasar-Dasar DKV</title>
+<style>
+:root{--bg1:#0b0f2a;--bg2:#1b1146;--ink:#eef1ff;--muted:#a7b0d6;--neon:#5ee7ff;--pink:#ff4ecd;--gold:#ffd166;--ok:#2ee59d;--bad:#ff5c6c;--warn:#ffb020;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;
+  background:radial-gradient(1200px 700px at 15% -10%,#2a1b6e 0%,transparent 60%),radial-gradient(900px 600px at 100% 10%,#0e4a78 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;overflow-x:hidden}
+body.alert-bg{animation:alertflash 1.2s ease 1}
+@keyframes alertflash{0%,100%{box-shadow:inset 0 0 0 0 rgba(255,92,108,0)}30%{box-shadow:inset 0 0 160px 20px rgba(255,92,108,.55)}60%{box-shadow:inset 0 0 90px 10px rgba(255,92,108,.25)}}
+.bg-shapes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-shapes i{position:absolute;display:block;border:2px solid rgba(94,231,255,.25);border-radius:30%;animation:float 14s linear infinite}
+.bg-shapes i:nth-child(1){left:8%;top:78%;width:60px;height:60px}
+.bg-shapes i:nth-child(2){left:70%;top:85%;width:34px;height:34px;border-color:rgba(255,78,205,.3);animation-duration:11s;animation-delay:-4s}
+.bg-shapes i:nth-child(3){left:40%;top:90%;width:90px;height:90px;animation-duration:19s;animation-delay:-8s}
+.bg-shapes i:nth-child(4){left:88%;top:70%;width:46px;height:46px;border-color:rgba(255,209,102,.3);animation-duration:16s;animation-delay:-2s}
+.bg-shapes i:nth-child(5){left:22%;top:95%;width:26px;height:26px;border-color:rgba(255,78,205,.3);animation-duration:10s;animation-delay:-6s}
+@keyframes float{from{transform:translateY(0) rotate(0)}to{transform:translateY(-120vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(50px,env(safe-area-inset-bottom))}
+header{text-align:center;margin:10px 0 22px;animation:rise .8s ease both}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--neon);border:1px solid rgba(94,231,255,.4);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+h1{margin:0;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.15;background:linear-gradient(90deg,var(--neon),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+header p{margin:8px 0 0;color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,4vw,24px);animation:rise .8s .1s ease both}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1 1 220px;min-width:0;padding:14px 16px;font-size:1rem;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;transition:.2s}
+input[type=text]::placeholder{color:#7d86ad}
+input[type=text]:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(94,231,255,.25),0 0 24px rgba(94,231,255,.25)}
+button{font:inherit;font-weight:700;color:#07102a;padding:14px 22px;border:0;border-radius:12px;cursor:pointer;background:linear-gradient(90deg,var(--neon),#8f7bff);transition:transform .15s,box-shadow .15s;touch-action:manipulation}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(94,231,255,.35)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:wait;transform:none;box-shadow:none}
+button.ghost{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
+#status{margin-top:10px;font-size:.82rem;color:var(--muted)}
+#result{margin-top:20px}
+.msg{padding:14px 16px;border-radius:12px;background:rgba(255,92,108,.15);border:1px solid rgba(255,92,108,.4);animation:rise .4s ease both}
+.msg.info{background:rgba(94,231,255,.12);border-color:rgba(94,231,255,.35)}
+.pick{display:block;width:100%;text-align:left;margin-top:8px;background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line)}
+
+/* ---- Suspense ---- */
+.scan{text-align:center;padding:30px 10px}
+.heart{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,var(--pink),transparent 70%);animation:beat .8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(.8);opacity:.7}30%{transform:scale(1.25);opacity:1}55%{transform:scale(.95)}}
+.scan h2{margin:0 0 6px;letter-spacing:.2em;font-size:1rem;color:var(--neon);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.45}}
+.scan .line{min-height:1.6em;color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:16px auto 0;max-width:420px}
+.bar>b{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--neon),var(--pink));transition:width .15s linear}
+.count{font-size:clamp(4rem,22vw,7.5rem);font-weight:900;line-height:1;margin:10px 0;font-variant-numeric:tabular-nums;text-shadow:0 0 30px currentColor}
+.count.flick{animation:flick .12s steps(2) infinite}
+@keyframes flick{50%{opacity:.6;transform:translateX(2px)}}
+
+/* ---- Reveal ---- */
+.reveal{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.shake{animation:shake .6s ease}
+@keyframes shake{10%,90%{transform:translateX(-4px)}20%,80%{transform:translateX(8px)}30%,50%,70%{transform:translateX(-12px)}40%,60%{transform:translateX(12px)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.top h2{margin:0;font-size:clamp(1.1rem,4.5vw,1.5rem)}
+.top small{color:var(--muted)}
+.big{text-align:center;margin:8px 0}
+.verdict{display:inline-block;font-weight:900;letter-spacing:.12em;padding:8px 20px;border-radius:999px;font-size:clamp(.95rem,4vw,1.2rem)}
+.verdict.ok{background:rgba(46,229,157,.15);color:var(--ok);border:1px solid var(--ok);box-shadow:0 0 30px rgba(46,229,157,.4);animation:glow 1.6s ease-in-out infinite}
+.verdict.bad{background:rgba(255,92,108,.15);color:var(--bad);border:1px solid var(--bad);box-shadow:0 0 30px rgba(255,92,108,.4);animation:glowr 1.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 55px rgba(46,229,157,.8)}}
+@keyframes glowr{50%{box-shadow:0 0 55px rgba(255,92,108,.8)}}
+
+/* gauge */
+.gauge{position:relative;margin:26px 4px 8px;height:16px;border-radius:999px;background:rgba(255,255,255,.12)}
+.gauge .fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--bad),var(--warn));transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.gauge .mark{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.gauge .mark span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--gold);white-space:nowrap}
+.gap{text-align:center;color:var(--gold);font-weight:700;margin:10px 0 4px}
+.quote{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 18px}
+
+/* missions */
+.deadline{display:flex;gap:10px;align-items:center;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.5);border-radius:12px;padding:12px 14px;margin:14px 0;animation:pulseb 2s ease-in-out infinite}
+@keyframes pulseb{50%{border-color:var(--warn);box-shadow:0 0 22px rgba(255,176,32,.35)}}
+.deadline .ic{font-size:1.5rem}
+.prog{height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}
+.prog>b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--neon));transition:width .5s}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:8px 0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.25s;animation:rise .5s ease both}
+.mission:hover{border-color:var(--neon);transform:translateX(4px)}
+.mission input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok);flex:none}
+.mission.done{background:rgba(46,229,157,.12);border-color:rgba(46,229,157,.5)}
+.mission.done b.t{text-decoration:line-through;opacity:.7}
+.mission small{display:block;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;color:var(--neon);padding:10px 0}
+
+/* kertas tugas & sertifikat (terang agar enak dicetak) */
+.paper{background:#fff;color:#1d2433;border-radius:12px;padding:clamp(14px,4vw,26px);margin-top:8px}
+.paper h2{margin:0}
+.paper h3{margin:16px 0 4px;color:#2f4fd8;font-size:1.02rem}
+.paper ul,.paper ol{margin:4px 0 4px 20px;padding:0}
+.paper table{border-collapse:collapse;width:100%;max-width:440px}
+.paper th,.paper td{border:1px solid #d6dbea;padding:6px 10px;text-align:left}
+.paper th{background:#f1f4fc}
+.sig{display:flex;gap:24px;margin-top:28px;flex-wrap:wrap}
+.sig div{flex:1 1 150px;text-align:center}
+.sig .sp{height:54px;border-bottom:1px solid #888;margin-bottom:4px}
+.cert-wrap{position:relative;overflow:hidden;border-radius:6px;margin-top:14px;animation:pop .9s .2s cubic-bezier(.2,1.4,.4,1) both}
+.cert{position:relative;border:10px double #b8892b;background:#fffdf6;padding:clamp(18px,5vw,40px) clamp(12px,4vw,28px);text-align:center;font-family:Georgia,"Times New Roman",serif;color:#3a2f12}
+.cert .school{letter-spacing:.2em;text-transform:uppercase;font-size:clamp(.7rem,2.5vw,.95rem)}
+.cert h3{font-size:clamp(1.6rem,7vw,2.6rem);margin:8px 0 2px;letter-spacing:.14em;color:#8a6414}
+.cert .name{font-size:clamp(1.3rem,6vw,2.2rem);font-weight:700;margin:14px auto 6px;border-bottom:2px solid #b8892b;display:inline-block;padding:0 18px;max-width:100%;overflow-wrap:anywhere}
+.cert p{margin:6px 0}
+.cert .nilai{font-size:1.25rem;font-weight:700}
+.cert .signb{margin-top:24px;display:flex;justify-content:flex-end}
+.cert .signb div{text-align:center;min-width:200px}
+.cert .signb .sp{height:54px}
+.sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 2.8s 1.2s ease-in-out infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:22px}
+@media (max-width:520px){button{width:100%}.top{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body{background:#fff!important;color:#000}
+  .noprint,.bg-shapes,canvas#fx,header,footer{display:none!important}
+  .card{background:none;border:0;padding:0;backdrop-filter:none}
+  .wrap{padding:0;max-width:none}
+  .sweep{display:none}
+  body.print-task .paper{margin:0}
+  details>*:not(summary){display:block}
+}
+</style>
+</head>
+<body>
+<div class="bg-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <span class="tag">PSAS Dasar-Dasar DKV 2026</span>
+    <h1>Siap Melihat Hasilmu?</h1>
+    <p>Ketik nama lengkapmu, lalu tekan tombolnya. Hasilnya langsung keluar!</p>
+  </header>
+
+  <div class="card">
+    <form id="form" autocomplete="off">
+      <input type="text" id="nama" placeholder="Nama lengkap, contoh: PAHRI" required minlength="3" aria-label="Nama lengkap siswa">
+      <button type="submit" id="btn">Buka Hasil</button>
+    </form>
+    <div id="status">Memuat data...</div>
+  </div>
+
+  <div id="result" aria-live="polite"></div>
+  <footer>Data dari Google Sheets "Remidi PSAS"</footer>
+</div>
+
+<script>
+/* ============ PENGATURAN ============ */
+const CONFIG = {
+  SHEET_ID: "1GUPttzdy1ktcrOjTsfnl16tHWggG8IpMk884JAWsTtE",
+  KKM: 80,                          // sertifikat jika nilai >= KKM
+  SCHOOL: "SMKN Bojonggambir",
+  SUBJECT: "Dasar-Dasar Desain Komunikasi Visual (DKV)",
+  EVENT: "Penilaian Sumatif Akhir Semester (PSAS) 2026",
+  TEACHER: "Guru Mata Pelajaran",   // ganti dengan nama guru
+  CITY: "Bojonggambir"
+};
+
+/* Data cadangan bila Google Sheets tidak bisa dibaca */
+const SNAPSHOT = [
+["108054835","ACEP LUCKI PIRMANSYAH",63],["105072633","AGUNG SUPRIYANTO",20],["105072633","AGUNG SUPRIYANTO",""],
+["107587862","AI RASTI RAHMAWATI",60],["97303484","AJMI MUBAROK",56],["97303484","AJMI MUBAROK",56],
+["112370694","ALYN AYU ANANDA",66],["102173433","ANDIKA PUTRA",70],["102282946","ANGGI ANGGARA",60],
+["102736551","ARYA IHSAN MAULANA",""],["112798692","DEDE AZMI",70],["3117704306","EGI SUGIYANTO",""],
+["3111559177","FAIZ MAULANA",66],["104289728","FIKI ASRIANTO",66],["107095754","HUSNI MUBAROK",50],
+["3128054238","HUSNI MUBAROK",""],["103708177","Ihsan Nugraha",43],["108323425","IKLIMA AMALIYA FADHILAH",""],
+["109905783","IRHAM NUGRAHA",50],["115478068","M. ARIF PRASTIA",73],["102901737","MIFTAHUL ULUM",36],
+["102901737","MIFTAHUL ULUM",""],["3108550249","MUHAMAD FARUQ AL PAUJI",70],["112401972","NAJMA SITI NURKHOIRO",53],
+["107051606","PAHRI",83],["102604370","PAHRUL GUNAWAN",76],["95554850","Rafa Nur Rizqi Tri Anggara Putra",""],
+["95554850","RAFA NUR RIZQI TRI ANGGARA PUTRA",63],["101977302","REHAN MAULANA",53],["113430047","RESTU FAUZI NURSAMSI",66],
+["109051265","RIFKI ZAINUL IHSAN",63],["106910289","RISKYA NURLAELA",73],["101531146","RIZHAL ROHIMAT",76],
+["102044237","RIZWAN",66],["113608257","SAFITRI RAHMAWATI",66],["105480558","SILVI RISTIYANI",76],
+["105480558","SILVI RISTIYANI",""],["111818019","SITI NURFAZWA",73],["102763364","SONIA LESTARI",56],
+["102763364","SONIA LESTARI",""],["111741605","SULISTIAWATI",80],["109379107","YULIYANI",60]
+];
+
+const MISSIONS = [
+  ["Tentukan produk & pesan","Pilih produk UMKM (nyata/fiktif) atau tema reuse/recycle, tentukan target pasar dan pesan utama."],
+  ["Buat 2 sketsa manual","Minimal 2 alternatif di kertas (pensil/spidol): headline, ilustrasi, info produk, logo, kontak."],
+  ["Pilih 1 sketsa terbaik","Tandai sketsa terpilih sebagai dasar poster."],
+  ["Produksi poster","Gambar ulang dan beri warna, atau foto/pindai lalu olah digital (Canva/CorelDRAW/HP). Jaga komposisi, warna, keterbacaan."],
+  ["Cetak dan rapikan","Periksa teks dan tata letak, print di A4/A3, tempel di karton atau masukkan map."],
+  ["Tulis laporan 1 halaman","Alasan memilih produk, profesi terlibat, tahapan produksi, product life cycle, pesaing."]
+];
+const QUOTES = [
+  "Nilai hari ini bukan akhir. Perbaikan hari ini adalah awal cerita hebatmu.",
+  "Desainer hebat tidak lahir dari sekali jadi, tapi dari revisi yang berani.",
+  "Kamu tinggal selangkah lagi. Satu poster bisa mengubah segalanya!",
+  "Yang membedakan juara dan yang lain: mereka mau mencoba lagi."
+];
+
+/* ============ UTIL ============ */
+let students=[];
+const $=id=>document.getElementById(id);
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dateID=()=>new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+
+function parseCSV(t){const rows=[];let row=[],cur="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c=='"')q=true;else if(c==','){row.push(cur);cur=""}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cur);rows.push(row);row=[];cur=""}
+    else cur+=c}
+  if(cur!==""||row.length){row.push(cur);rows.push(row)}return rows}
+
+function buildStudents(raw){const map=new Map();
+  raw.forEach(([nisn,nama,nilai])=>{nama=String(nama||"").trim();if(!nama)return;
+    const key=String(nisn||"").trim()||norm(nama);
+    const n=parseFloat(String(nilai).replace(",","."));const val=isNaN(n)?null:n;
+    const cur=map.get(key);
+    if(!cur)map.set(key,{nisn:String(nisn||"").trim(),nama,nilai:val});
+    else if(val!==null&&(cur.nilai===null||val>cur.nilai)){cur.nilai=val;cur.nama=nama}});
+  return [...map.values()]}
+
+async function loadData(){
+  const url=`https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1`;
+  try{
+    const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw 0;
+    const rows=parseCSV(await r.text());const h=rows[0].map(norm);
+    const iN=h.findIndex(x=>x.includes("nisn")),iA=h.findIndex(x=>x.includes("nama")),iV=h.findIndex(x=>x.includes("nilai"));
+    if(iA<0||iV<0)throw 0;
+    students=buildStudents(rows.slice(1).map(r=>[iN>=0?r[iN]:"",r[iA],r[iV]]));
+    if(!students.length)throw 0;
+    $("status").textContent=`Data langsung dari Google Sheets dimuat (${students.length} siswa).`;
+  }catch(e){
+    students=buildStudents(SNAPSHOT);
+    $("status").textContent=`Memakai data cadangan (${students.length} siswa).`;
+  }}
+
+function search(q){const nq=norm(q);
+  const ex=students.filter(s=>norm(s.nama)===nq);if(ex.length)return ex;
+  const tk=nq.split(" ").filter(Boolean);
+  return students.filter(s=>{const n=norm(s.nama);return tk.every(t=>n.includes(t))})}
+
+/* ============ EFEK ============ */
+const cv=$("fx"),cx=cv.getContext("2d");let parts=[],raf=null;
+function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener("resize",fit);fit();
+function confetti(n=160){
+  if(reduce)return;
+  const cols=["#5ee7ff","#ff4ecd","#ffd166","#2ee59d","#ffffff","#8f7bff"];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,
+    vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,g:.28+Math.random()*.15,s:5+Math.random()*7,
+    r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:0});
+  if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.life++;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  parts=parts.filter(p=>p.y<innerHeight+20&&p.life<260);
+  if(parts.length)raf=requestAnimationFrame(tick);else{raf=null;cx.clearRect(0,0,innerWidth,innerHeight)}}
+
+function countTo(el,target,ms){return new Promise(res=>{
+  if(reduce){el.textContent=target;return res()}
+  const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);
+    el.textContent=Math.round(target*e);
+    if(k<1)requestAnimationFrame(f);else res()})(t0)})}
+
+/* ============ SUSPENSE ============ */
+async function suspense(){
+  const lines=["Menghubungi data nilai...","Mencocokkan namamu...","Menghitung hasil PSAS...","Hampir selesai...","Hasilmu siap dibuka..."];
+  $("result").innerHTML=`<div class="card scan"><div class="heart"></div><h2>MEMINDAI HASIL</h2><div class="line" id="ln"></div><div class="bar"><b id="pb"></b></div></div>`;
+  const total=reduce?300:3200,steps=lines.length;
+  for(let i=0;i<steps;i++){
+    $("ln").textContent=lines[i];$("pb").style.width=((i+1)/steps*100)+"%";
+    await sleep(total/steps)}
+}
+
+/* ============ TAMPILAN HASIL ============ */
+function showPicker(list){
+  $("result").innerHTML=`<div class="card"><div class="msg info">Ada ${list.length} nama yang mirip. Yang mana kamu?</div>`+
+    list.map((s,i)=>`<button class="pick" data-i="${i}">${esc(s.nama)}</button>`).join("")+`</div>`;
+  $("result").querySelectorAll(".pick").forEach(b=>b.onclick=()=>reveal(list[+b.dataset.i]))}
+
+async function reveal(s){
+  document.body.classList.remove("print-task","alert-bg");
+  await suspense();
+  if(s.nilai===null){
+    $("result").innerHTML=`<div class="card"><div class="msg info"><b>${esc(s.nama)}</b> ditemukan, tetapi nilainya belum diisi. Silakan tanya gurumu ya.</div></div>`;return}
+  const pass=s.nilai>=CONFIG.KKM;
+  const col=pass?"var(--ok)":"var(--bad)";
+  $("result").innerHTML=`<div class="card" id="out">
+    <div class="top noprint"><div><h2>${esc(s.nama)}</h2>${s.nisn?`<small>NISN ${esc(s.nisn)}</small>`:""}</div></div>
+    <div class="big noprint"><div class="count flick" id="cnt" style="color:${col}">0</div></div>
+    <div id="after"></div></div>`;
+  $("out").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  await countTo($("cnt"),s.nilai,reduce?10:2000);
+  $("cnt").classList.remove("flick");
+  await sleep(reduce?0:500);
+  pass?renderPass(s):renderFail(s);
+}
+
+function renderPass(s){
+  confetti(200);setTimeout(()=>confetti(120),700);
+  $("after").innerHTML=`
+  <div class="big noprint reveal"><span class="verdict ok">TUNTAS! LUAR BIASA!</span></div>
+  <p class="quote noprint">Kerja kerasmu terbayar. Ini sertifikat untukmu, simpan dan banggakan!</p>
+  <div class="actions noprint"><button id="btnPrint">Cetak / Simpan PDF Sertifikat</button><button class="ghost" id="btnAgain">Cek nama lain</button></div>
+  <div class="cert-wrap"><div class="cert">
+    <div class="school">${esc(CONFIG.SCHOOL)}</div>
+    <h3>SERTIFIKAT</h3><div style="font-style:italic">diberikan kepada</div>
+    <div class="name">${esc(s.nama)}</div>
+    <p>atas keberhasilannya menuntaskan mata pelajaran</p>
+    <p><b>${esc(CONFIG.SUBJECT)}</b></p>
+    <p>pada ${esc(CONFIG.EVENT)}</p>
+    <p class="nilai">dengan nilai ${s.nilai}</p>
+    <div class="signb"><div>${esc(CONFIG.CITY)}, ${dateID()}<br>Guru Mata Pelajaran<div class="sp"></div><b><u>${esc(CONFIG.TEACHER)}</u></b></div></div>
+  </div><div class="sweep"></div></div>`;
+  $("btnPrint").onclick=()=>window.print();
+  $("btnAgain").onclick=again;
+}
+
+function renderFail(s){
+  document.body.classList.add("alert-bg");
+  const gap=CONFIG.KKM-s.nilai;
+  const saved=loadSaved(s);
+  $("after").innerHTML=`
+  <div class="big noprint shake"><span class="verdict bad">MISI REMEDIAL DIBUKA</span></div>
+  <div class="gauge noprint"><div class="fill" id="gf"></div><div class="mark" style="left:${CONFIG.KKM}%"><span>Target ${CONFIG.KKM}</span></div></div>
+  <div class="gap noprint">Tinggal <b>${Math.ceil(gap)} poin</b> lagi menuju target. Kamu pasti bisa!</div>
+  <p class="quote noprint">"${QUOTES[Math.floor(Math.random()*QUOTES.length)]}"</p>
+  <div class="deadline noprint"><span class="ic">⏳</span><div><b>Waktu berjalan!</b> Selesaikan semua misi dan serahkan <b>sebelum rapor diserahkan ke wali kelas</b>.</div></div>
+
+  <div class="noprint"><b>Progres misi:</b> <span id="pt">0/${MISSIONS.length}</span>
+    <div class="prog"><b id="pg"></b></div>
+    <div id="ms">${MISSIONS.map((m,i)=>`<label class="mission" style="animation-delay:${i*.12}s"><input type="checkbox" data-i="${i}"><span><b class="t">Misi ${i+1}: ${esc(m[0])}</b><small>${esc(m[1])}</small></span></label>`).join("")}</div>
+    <div id="win"></div></div>
+
+  <div class="actions noprint"><button id="btnPrint">Cetak / Simpan PDF Tugas</button><button class="ghost" id="btnAgain">Cek nama lain</button></div>
+  <details class="noprint-summary" open><summary class="noprint">Lihat lembar tugas lengkap</summary>${taskPaper(s)}</details>`;
+  setTimeout(()=>{$("gf").style.width=Math.min(100,s.nilai)+"%"},150);
+  $("btnPrint").onclick=()=>{document.body.classList.add("print-task");window.print()};
+  $("btnAgain").onclick=again;
+  const boxes=[...document.querySelectorAll("#ms input")];
+  boxes.forEach((b,i)=>{b.checked=!!saved[i];b.onchange=()=>{save(s,boxes.map(x=>x.checked));update(true)}});
+  function update(celebrate){
+    boxes.forEach(b=>b.closest(".mission").classList.toggle("done",b.checked));
+    const d=boxes.filter(b=>b.checked).length;
+    $("pt").textContent=d+"/"+boxes.length;$("pg").style.width=(d/boxes.length*100)+"%";
+    if(d===boxes.length){$("win").innerHTML=`<div class="msg info reveal" style="margin-top:10px;border-color:var(--ok)"><b>SEMUA MISI SELESAI!</b> Cetak hasilmu dan serahkan ke guru sebelum rapor diserahkan ke wali kelas.</div>`;if(celebrate)confetti(220)}
+    else $("win").innerHTML=""}
+  update(false);
+}
+
+function taskPaper(s){return `<div class="paper">
+  <p style="margin:0 0 6px"><b>Nama:</b> ${esc(s.nama)} &nbsp; <b>Nilai PSAS:</b> ${s.nilai}</p>
+  <h2>TUGAS REMEDIAL DASAR-DASAR DKV</h2>
+  <p><b>Pembuatan Poster Promosi: dari Sketsa Manual hingga Hasil Cetak</b></p>
+  <p><b>Tujuan:</b> Siswa memahami proses produksi (praproduksi, produksi, pascaproduksi), kreativitas, dan technopreneur melalui pembuatan poster promosi.</p>
+  <h3>Ketentuan umum</h3>
+  <ul><li>Dikerjakan secara individu.</li><li>Tema: promosi produk UMKM (nyata atau fiktif), atau kampanye reuse/recycle.</li><li>Ukuran: A4 atau A3.</li></ul>
+  <h3>Tahap 1: Praproduksi (sketsa manual)</h3>
+  <ol><li>Tentukan produk/usaha, target pasar, dan pesan utama poster.</li><li>Buat minimal <b>2 alternatif sketsa manual</b> di kertas (pensil/spidol), lalu pilih satu sketsa terbaik.</li><li>Sketsa memuat: judul/headline, ilustrasi atau gambar utama, informasi produk, logo/identitas usaha, dan kontak.</li></ol>
+  <h3>Tahap 2: Produksi</h3>
+  <ol><li>Gambar ulang sketsa terpilih secara rapi di kertas lalu beri warna, <b>atau</b> pindai/foto sketsa dan olah menjadi desain digital (Canva/CorelDRAW/aplikasi HP).</li><li>Perhatikan komposisi, pemilihan warna, dan keterbacaan huruf.</li></ol>
+  <h3>Tahap 3: Pascaproduksi (finishing dan cetak)</h3>
+  <ol><li>Periksa kembali teks dan tata letak.</li><li><b>Cetak (print)</b> poster pada kertas sesuai ukuran.</li><li>Tempel hasil cetak pada karton atau kumpulkan dalam map.</li></ol>
+  <h3>Yang dikumpulkan</h3>
+  <ol><li>Sketsa manual (2 alternatif, satu ditandai terpilih)</li><li>Hasil cetak poster akhir</li><li>Laporan proses satu halaman: alasan memilih produk, profesi yang terlibat, tahapan produksi, posisi produk dalam product life cycle, dan pesaingnya</li></ol>
+  <h3>Penilaian</h3>
+  <table><tr><th>Aspek</th><th>Bobot</th></tr>
+  <tr><td>Sketsa manual (ide dan proses)</td><td>25%</td></tr>
+  <tr><td>Poster hasil cetak (kreativitas, komposisi, kerapian)</td><td>40%</td></tr>
+  <tr><td>Laporan proses</td><td>30%</td></tr>
+  <tr><td>Kedisiplinan (ketepatan waktu pengumpulan)</td><td>5%</td></tr></table>
+  <p><b>Batas penyerahan:</b> sebelum rapor diserahkan ke wali kelas.</p>
+  <div class="sig"><div><div class="sp"></div>Siswa</div><div><div class="sp"></div>Guru Mata Pelajaran</div><div><div class="sp"></div>Wali Kelas</div></div>
+</div>`}
+
+/* simpan progres misi di perangkat siswa (jika browser mengizinkan) */
+const sk=s=>"misi-dkv-"+(s.nisn||norm(s.nama));
+function loadSaved(s){try{return JSON.parse(localStorage.getItem(sk(s))||"[]")}catch(e){return[]}}
+function save(s,a){try{localStorage.setItem(sk(s),JSON.stringify(a))}catch(e){}}
+
+function again(){document.body.classList.remove("alert-bg","print-task");$("result").innerHTML="";$("nama").value="";window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});$("nama").focus()}
+
+/* ============ FORM ============ */
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const q=$("nama").value.trim();if(norm(q).length<3)return;
+  const found=search(q);
+  if(!found.length){$("result").innerHTML=`<div class="card"><div class="msg">Nama "<b>${esc(q)}</b>" tidak ditemukan. Periksa ejaan nama lengkapmu atau tanya gurumu.</div></div>`}
+  else if(found.length===1){$("btn").disabled=true;await reveal(found[0]);$("btn").disabled=false}
+  else showPicker(found)});
+
+$("btn").disabled=true;
+loadData().then(()=>{$("btn").disabled=false});
+</script>
+</body>
+</html>
