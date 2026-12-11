@@ -115,7 +115,7 @@ details>*:not(summary){display:block}
     <div id="status">Memuat data...</div>
   </div>
   <div id="result" aria-live="polite"></div>
-  <footer>Data dari Google Sheets "Remidi PSAS" dan "Remidi Informatika"</footer>
+  <footer>Data dari Google Sheets "Remidi Informatika"</footer>
 </div>
 
 <script>
@@ -126,9 +126,10 @@ const CONFIG={
   EVENT:"Penilaian Sumatif Akhir Semester (PSAS) 2026",
   CITY:"Bojonggambir",
   DEADLINE_INF:"[Isi Tanggal]",   // ganti tanggal pengumpulan makalah Informatika
+  SHEET:"1jrJaCoCFrMlvJqelfYEzfCUDIb36Vc_egj_kGC2Cy2o",  // satu sheet, kolom "Mata pelajaran" membedakan DKV / Informatika
   SUBJ:{
-    dkv:{sheet:"1GUPttzdy1ktcrOjTsfnl16tHWggG8IpMk884JAWsTtE",short:"Dasar-Dasar DKV",name:"Dasar-Dasar Desain Komunikasi Visual (DKV)",teacher:"Guru Mata Pelajaran DKV"},
-    inf:{sheet:"1jrJaCoCFrMlvJqelfYEzfCUDIb36Vc_egj_kGC2Cy2o",short:"Informatika",name:"Informatika",teacher:"Guru Mata Pelajaran Informatika"}
+    dkv:{short:"Dasar-Dasar DKV",name:"Dasar-Dasar Desain Komunikasi Visual (DKV)",teacher:"Guru Mata Pelajaran DKV"},
+    inf:{short:"Informatika",name:"Informatika",teacher:"Guru Mata Pelajaran Informatika"}
   }
 };
 
@@ -205,17 +206,24 @@ function addRows(map,sub,rows){rows.forEach(([nisn,nama,kelas,nilai])=>{
 async function fetchSheet(id){
   const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&sheet=Sheet1`,{cache:"no-store"});
   if(!r.ok)throw 0;const rows=parseCSV(await r.text());const h=rows[0].map(norm);
-  const f=k=>h.findIndex(x=>x.includes(k)),iN=f("nisn"),iA=f("nama"),iK=f("kelas"),iV=f("nilai");
-  if(iA<0||iV<0)throw 0;
-  return rows.slice(1).map(r=>[iN>=0?r[iN]:"",r[iA],iK>=0?r[iK]:"",r[iV]])}
+  const f=k=>h.findIndex(x=>x.includes(k)),iN=f("nisn"),iA=f("nama"),iK=f("kelas"),iM=f("mata"),iV=f("nilai");
+  if(iA<0||iV<0||iM<0)throw 0;
+  return rows.slice(1).map(r=>[iN>=0?r[iN]:"",r[iA],iK>=0?r[iK]:"",r[iV],r[iM]])}
 
 async function loadData(){
-  const map=new Map(),st=[];
-  for(const k of ["dkv","inf"]){
-    try{addRows(map,k,await fetchSheet(CONFIG.SUBJ[k].sheet));st.push(CONFIG.SUBJ[k].short+": langsung dari Sheets")}
-    catch(e){if(k==="dkv"){addRows(map,k,SNAP_DKV.map(r=>[r[0],r[1],"",r[2]]));st.push("DKV: data cadangan")}else st.push("Informatika: GAGAL dimuat")}}
+  const map=new Map();let st,cnt={dkv:0,inf:0};
+  try{
+    const rows=await fetchSheet(CONFIG.SHEET);
+    rows.forEach(r=>{const m=norm(r[4]);
+      const k=m.includes("informatika")?"inf":(/dkv|desain|dasar/.test(m)?"dkv":null);
+      if(k){cnt[k]++;addRows(map,k,[r.slice(0,4)])}});
+    st=`langsung dari Google Sheets (DKV ${cnt.dkv} baris, Informatika ${cnt.inf} baris)`;
+  }catch(e){
+    addRows(map,"dkv",SNAP_DKV.map(r=>[r[0],r[1],"",r[2]]));
+    st="Sheets gagal dimuat, memakai data cadangan DKV saja";
+  }
   S=[...map.values()];
-  $("status").textContent=`${S.length} siswa dimuat. ${st.join(" · ")}`}
+  $("status").textContent=`${S.length} siswa dimuat, ${st}.`}
 
 function search(q){const nq=norm(q);
   const ex=S.filter(s=>norm(s.nama)===nq);if(ex.length)return ex;
