@@ -3,153 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cek Nilai PSAS Dasar-Dasar DKV</title>
+<title>Cek Nilai PSAS: DKV & Informatika</title>
 <style>
-:root{--bg1:#0b0f2a;--bg2:#1b1146;--ink:#eef1ff;--muted:#a7b0d6;--neon:#5ee7ff;--pink:#ff4ecd;--gold:#ffd166;--ok:#2ee59d;--bad:#ff5c6c;--warn:#ffb020;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+:root{--ink:#eef1ff;--muted:#a7b0d6;--neon:#5ee7ff;--pink:#ff4ecd;--gold:#ffd166;--ok:#2ee59d;--bad:#ff5c6c;--warn:#ffb020;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;
-  background:radial-gradient(1200px 700px at 15% -10%,#2a1b6e 0%,transparent 60%),radial-gradient(900px 600px at 100% 10%,#0e4a78 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));
-  background-attachment:fixed;overflow-x:hidden}
-body.alert-bg{animation:alertflash 1.2s ease 1}
-@keyframes alertflash{0%,100%{box-shadow:inset 0 0 0 0 rgba(255,92,108,0)}30%{box-shadow:inset 0 0 160px 20px rgba(255,92,108,.55)}60%{box-shadow:inset 0 0 90px 10px rgba(255,92,108,.25)}}
-.bg-shapes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.bg-shapes i{position:absolute;display:block;border:2px solid rgba(94,231,255,.25);border-radius:30%;animation:float 14s linear infinite}
-.bg-shapes i:nth-child(1){left:8%;top:78%;width:60px;height:60px}
-.bg-shapes i:nth-child(2){left:70%;top:85%;width:34px;height:34px;border-color:rgba(255,78,205,.3);animation-duration:11s;animation-delay:-4s}
-.bg-shapes i:nth-child(3){left:40%;top:90%;width:90px;height:90px;animation-duration:19s;animation-delay:-8s}
-.bg-shapes i:nth-child(4){left:88%;top:70%;width:46px;height:46px;border-color:rgba(255,209,102,.3);animation-duration:16s;animation-delay:-2s}
-.bg-shapes i:nth-child(5){left:22%;top:95%;width:26px;height:26px;border-color:rgba(255,78,205,.3);animation-duration:10s;animation-delay:-6s}
-@keyframes float{from{transform:translateY(0) rotate(0)}to{transform:translateY(-120vh) rotate(360deg)}}
-.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(50px,env(safe-area-inset-bottom))}
-header{text-align:center;margin:10px 0 22px;animation:rise .8s ease both}
-.tag{display:inline-block;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--neon);border:1px solid rgba(94,231,255,.4);padding:4px 12px;border-radius:999px;margin-bottom:10px}
-h1{margin:0;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.15;background:linear-gradient(90deg,var(--neon),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:200% 0}}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;background:radial-gradient(1200px 700px at 15% -10%,#2a1b6e,transparent 60%),radial-gradient(900px 600px at 100% 10%,#0e4a78,transparent 55%),linear-gradient(160deg,#0b0f2a,#1b1146);background-attachment:fixed;overflow-x:hidden}
+body.alert-bg{animation:af 1.2s ease 1}
+@keyframes af{30%{box-shadow:inset 0 0 160px 20px rgba(255,92,108,.55)}}
+.wrap{max-width:880px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(50px,env(safe-area-inset-bottom))}
+header{text-align:center;margin:10px 0 22px}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--neon);border:1px solid rgba(94,231,255,.4);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+h1{margin:0;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.15;background:linear-gradient(90deg,var(--neon),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{margin:8px 0 0;color:var(--muted)}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,4vw,24px);animation:rise .8s .1s ease both}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,4vw,24px);margin-bottom:16px;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 form{display:flex;gap:10px;flex-wrap:wrap}
-input[type=text]{flex:1 1 220px;min-width:0;padding:14px 16px;font-size:1rem;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;transition:.2s}
-input[type=text]::placeholder{color:#7d86ad}
-input[type=text]:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(94,231,255,.25),0 0 24px rgba(94,231,255,.25)}
-button{font:inherit;font-weight:700;color:#07102a;padding:14px 22px;border:0;border-radius:12px;cursor:pointer;background:linear-gradient(90deg,var(--neon),#8f7bff);transition:transform .15s,box-shadow .15s;touch-action:manipulation}
-button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(94,231,255,.35)}
+input[type=text]{flex:1 1 220px;min-width:0;padding:14px 16px;font-size:1rem;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px}
+input[type=text]:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(94,231,255,.25)}
+button{font:inherit;font-weight:700;color:#07102a;padding:14px 22px;border:0;border-radius:12px;cursor:pointer;background:linear-gradient(90deg,var(--neon),#8f7bff);touch-action:manipulation}
 button:active{transform:scale(.97)}
-button:disabled{opacity:.5;cursor:wait;transform:none;box-shadow:none}
+button:disabled{opacity:.5;cursor:wait}
 button.ghost{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
 #status{margin-top:10px;font-size:.82rem;color:var(--muted)}
-#result{margin-top:20px}
-.msg{padding:14px 16px;border-radius:12px;background:rgba(255,92,108,.15);border:1px solid rgba(255,92,108,.4);animation:rise .4s ease both}
+.msg{padding:14px 16px;border-radius:12px;background:rgba(255,92,108,.15);border:1px solid rgba(255,92,108,.4)}
 .msg.info{background:rgba(94,231,255,.12);border-color:rgba(94,231,255,.35)}
 .pick{display:block;width:100%;text-align:left;margin-top:8px;background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line)}
-
-/* ---- Suspense ---- */
 .scan{text-align:center;padding:30px 10px}
-.heart{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,var(--pink),transparent 70%);animation:beat .8s ease-in-out infinite}
-@keyframes beat{0%,100%{transform:scale(.8);opacity:.7}30%{transform:scale(1.25);opacity:1}55%{transform:scale(.95)}}
-.scan h2{margin:0 0 6px;letter-spacing:.2em;font-size:1rem;color:var(--neon);animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:.45}}
+.heart{width:70px;height:70px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,var(--pink),transparent 70%);animation:beat .8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(.8)}30%{transform:scale(1.25)}}
+.scan h2{margin:0 0 6px;letter-spacing:.2em;font-size:1rem;color:var(--neon)}
 .scan .line{min-height:1.6em;color:var(--muted)}
 .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:16px auto 0;max-width:420px}
-.bar>b{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--neon),var(--pink));transition:width .15s linear}
-.count{font-size:clamp(4rem,22vw,7.5rem);font-weight:900;line-height:1;margin:10px 0;font-variant-numeric:tabular-nums;text-shadow:0 0 30px currentColor}
-.count.flick{animation:flick .12s steps(2) infinite}
-@keyframes flick{50%{opacity:.6;transform:translateX(2px)}}
-
-/* ---- Reveal ---- */
-.reveal{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.shake{animation:shake .6s ease}
-@keyframes shake{10%,90%{transform:translateX(-4px)}20%,80%{transform:translateX(8px)}30%,50%,70%{transform:translateX(-12px)}40%,60%{transform:translateX(12px)}}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.bar>b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--pink));transition:width .2s linear}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .top h2{margin:0;font-size:clamp(1.1rem,4.5vw,1.5rem)}
 .top small{color:var(--muted)}
+.sub{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.sh{margin:0;text-align:center;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:1rem}
+.count{text-align:center;font-size:clamp(3.5rem,18vw,6rem);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;text-shadow:0 0 30px currentColor}
 .big{text-align:center;margin:8px 0}
-.verdict{display:inline-block;font-weight:900;letter-spacing:.12em;padding:8px 20px;border-radius:999px;font-size:clamp(.95rem,4vw,1.2rem)}
-.verdict.ok{background:rgba(46,229,157,.15);color:var(--ok);border:1px solid var(--ok);box-shadow:0 0 30px rgba(46,229,157,.4);animation:glow 1.6s ease-in-out infinite}
-.verdict.bad{background:rgba(255,92,108,.15);color:var(--bad);border:1px solid var(--bad);box-shadow:0 0 30px rgba(255,92,108,.4);animation:glowr 1.2s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 55px rgba(46,229,157,.8)}}
-@keyframes glowr{50%{box-shadow:0 0 55px rgba(255,92,108,.8)}}
-
-/* gauge */
+.verdict{display:inline-block;font-weight:900;letter-spacing:.1em;padding:8px 20px;border-radius:999px;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.verdict.ok{background:rgba(46,229,157,.15);color:var(--ok);border:1px solid var(--ok);box-shadow:0 0 30px rgba(46,229,157,.5)}
+.verdict.bad{background:rgba(255,92,108,.15);color:var(--bad);border:1px solid var(--bad);box-shadow:0 0 30px rgba(255,92,108,.5);animation:shake .6s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .gauge{position:relative;margin:26px 4px 8px;height:16px;border-radius:999px;background:rgba(255,255,255,.12)}
 .gauge .fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--bad),var(--warn));transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.gauge .mark{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.gauge .mark{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--gold)}
 .gauge .mark span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--gold);white-space:nowrap}
 .gap{text-align:center;color:var(--gold);font-weight:700;margin:10px 0 4px}
-.quote{text-align:center;font-style:italic;color:var(--muted);margin:10px 0 18px}
-
-/* missions */
-.deadline{display:flex;gap:10px;align-items:center;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.5);border-radius:12px;padding:12px 14px;margin:14px 0;animation:pulseb 2s ease-in-out infinite}
-@keyframes pulseb{50%{border-color:var(--warn);box-shadow:0 0 22px rgba(255,176,32,.35)}}
-.deadline .ic{font-size:1.5rem}
+.quote{text-align:center;font-style:italic;color:var(--muted);margin:10px 0}
+.deadline{display:flex;gap:10px;align-items:center;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.5);border-radius:12px;padding:12px 14px;margin:14px 0}
 .prog{height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}
 .prog>b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--neon));transition:width .5s}
-.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:8px 0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.25s;animation:rise .5s ease both}
-.mission:hover{border-color:var(--neon);transform:translateX(4px)}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:8px 0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;cursor:pointer}
 .mission input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok);flex:none}
 .mission.done{background:rgba(46,229,157,.12);border-color:rgba(46,229,157,.5)}
 .mission.done b.t{text-decoration:line-through;opacity:.7}
 .mission small{display:block;color:var(--muted)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-details{margin-top:14px}
 summary{cursor:pointer;font-weight:700;color:var(--neon);padding:10px 0}
-
-/* kertas tugas & sertifikat (terang agar enak dicetak) */
 .paper{background:#fff;color:#1d2433;border-radius:12px;padding:clamp(14px,4vw,26px);margin-top:8px}
-.paper h2{margin:0}
+.paper h2{margin:8px 0}
 .paper h3{margin:16px 0 4px;color:#2f4fd8;font-size:1.02rem}
 .paper ul,.paper ol{margin:4px 0 4px 20px;padding:0}
 .paper table{border-collapse:collapse;width:100%;max-width:440px}
 .paper th,.paper td{border:1px solid #d6dbea;padding:6px 10px;text-align:left}
 .paper th{background:#f1f4fc}
 .sig{display:flex;gap:24px;margin-top:28px;flex-wrap:wrap}
-.sig div{flex:1 1 150px;text-align:center}
+.sig>div{flex:1 1 150px;text-align:center}
 .sig .sp{height:54px;border-bottom:1px solid #888;margin-bottom:4px}
-.cert-wrap{position:relative;overflow:hidden;border-radius:6px;margin-top:14px;animation:pop .9s .2s cubic-bezier(.2,1.4,.4,1) both}
-.cert{position:relative;border:10px double #b8892b;background:#fffdf6;padding:clamp(18px,5vw,40px) clamp(12px,4vw,28px);text-align:center;font-family:Georgia,"Times New Roman",serif;color:#3a2f12}
+.cert{border:10px double #b8892b;background:#fffdf6;padding:clamp(18px,5vw,40px) clamp(12px,4vw,28px);text-align:center;font-family:Georgia,"Times New Roman",serif;color:#3a2f12;margin-top:14px;animation:pop .9s .2s both}
 .cert .school{letter-spacing:.2em;text-transform:uppercase;font-size:clamp(.7rem,2.5vw,.95rem)}
 .cert h3{font-size:clamp(1.6rem,7vw,2.6rem);margin:8px 0 2px;letter-spacing:.14em;color:#8a6414}
 .cert .name{font-size:clamp(1.3rem,6vw,2.2rem);font-weight:700;margin:14px auto 6px;border-bottom:2px solid #b8892b;display:inline-block;padding:0 18px;max-width:100%;overflow-wrap:anywhere}
 .cert p{margin:6px 0}
 .cert .nilai{font-size:1.25rem;font-weight:700}
-.cert .signb{margin-top:24px;display:flex;justify-content:flex-end}
-.cert .signb div{text-align:center;min-width:200px}
-.cert .signb .sp{height:54px}
+.signb{margin-top:24px;display:flex;justify-content:flex-end}
+.signb>div{text-align:center;min-width:200px}
 .qr{display:block;width:92px;height:92px;margin:8px auto 2px;image-rendering:pixelated}
-.qr.sm{width:70px;height:70px;margin:0 auto 2px;border-bottom:0}
+.qr.sm{width:70px;height:70px}
 .dsig{font-size:.62rem;line-height:1.25;color:#6b5a2a;margin-bottom:4px}
-.sig .dsig{color:#667}
-.sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 2.8s 1.2s ease-in-out infinite}
-@keyframes sweep{60%,100%{transform:translateX(120%)}}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:22px}
-@media (max-width:520px){button{width:100%}.top{flex-direction:column;align-items:flex-start}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (max-width:520px){button{width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{
-  @page{size:A4 landscape;margin:12mm}
-  body{background:#fff!important;color:#000}
-  .noprint,.bg-shapes,canvas#fx,header,footer{display:none!important}
-  .card{background:none;border:0;padding:0;backdrop-filter:none}
-  .wrap{padding:0;max-width:none}
-  .sweep{display:none}
-  body.print-task .paper{margin:0}
-  details>*:not(summary){display:block}
+@page{size:A4 landscape;margin:12mm}
+body{background:#fff!important;color:#000}
+.noprint,canvas#fx,header,footer,.sub:not(.printing){display:none!important}
+.card{background:none;border:0;padding:0}
+.wrap{padding:0;max-width:none}
+.sub{border:0;margin:0;padding:0}
+details>*:not(summary){display:block}
 }
 </style>
 </head>
 <body>
-<div class="bg-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-
 <div class="wrap">
   <header>
-    <span class="tag">PSAS Dasar-Dasar DKV 2026</span>
+    <span class="tag">PSAS 2026 · DKV & Informatika</span>
     <h1>Siap Melihat Hasilmu?</h1>
-    <p>Ketik nama lengkapmu, lalu tekan tombolnya. Hasilnya langsung keluar!</p>
+    <p>Ketik nama lengkapmu, lalu tekan tombolnya. Nilai semua mata pelajaran langsung keluar!</p>
   </header>
-
   <div class="card">
     <form id="form" autocomplete="off">
       <input type="text" id="nama" placeholder="Nama lengkap, contoh: PAHRI" required minlength="3" aria-label="Nama lengkap siswa">
@@ -157,66 +114,75 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:22px}
     </form>
     <div id="status">Memuat data...</div>
   </div>
-
   <div id="result" aria-live="polite"></div>
-  <footer>Data dari Google Sheets "Remidi PSAS"</footer>
+  <footer>Data dari Google Sheets "Remidi PSAS" dan "Remidi Informatika"</footer>
 </div>
 
 <script>
 /* ============ PENGATURAN ============ */
-const CONFIG = {
-  SHEET_ID: "1GUPttzdy1ktcrOjTsfnl16tHWggG8IpMk884JAWsTtE",
-  KKM: 80,                          // sertifikat jika nilai >= KKM
-  SCHOOL: "SMKN Bojonggambir",
-  SUBJECT: "Dasar-Dasar Desain Komunikasi Visual (DKV)",
-  EVENT: "Penilaian Sumatif Akhir Semester (PSAS) 2026",
-  TEACHER: "Guru Mata Pelajaran",   // ganti dengan nama guru
-  CITY: "Bojonggambir"
+const CONFIG={
+  KKM:80,
+  SCHOOL:"SMKN Bojonggambir",
+  EVENT:"Penilaian Sumatif Akhir Semester (PSAS) 2026",
+  CITY:"Bojonggambir",
+  DEADLINE_INF:"[Isi Tanggal]",   // ganti tanggal pengumpulan makalah Informatika
+  SUBJ:{
+    dkv:{sheet:"1GUPttzdy1ktcrOjTsfnl16tHWggG8IpMk884JAWsTtE",short:"Dasar-Dasar DKV",name:"Dasar-Dasar Desain Komunikasi Visual (DKV)",teacher:"Guru Mata Pelajaran DKV"},
+    inf:{sheet:"1jrJaCoCFrMlvJqelfYEzfCUDIb36Vc_egj_kGC2Cy2o",short:"Informatika",name:"Informatika",teacher:"Guru Mata Pelajaran Informatika"}
+  }
 };
 
-/* Data cadangan bila Google Sheets tidak bisa dibaca */
-const SNAPSHOT = [
-["108054835","ACEP LUCKI PIRMANSYAH",63],["105072633","AGUNG SUPRIYANTO",20],["105072633","AGUNG SUPRIYANTO",""],
-["107587862","AI RASTI RAHMAWATI",60],["97303484","AJMI MUBAROK",56],["97303484","AJMI MUBAROK",56],
-["112370694","ALYN AYU ANANDA",66],["102173433","ANDIKA PUTRA",70],["102282946","ANGGI ANGGARA",60],
-["102736551","ARYA IHSAN MAULANA",""],["112798692","DEDE AZMI",70],["3117704306","EGI SUGIYANTO",""],
-["3111559177","FAIZ MAULANA",66],["104289728","FIKI ASRIANTO",66],["107095754","HUSNI MUBAROK",50],
-["3128054238","HUSNI MUBAROK",""],["103708177","Ihsan Nugraha",43],["108323425","IKLIMA AMALIYA FADHILAH",""],
-["109905783","IRHAM NUGRAHA",50],["115478068","M. ARIF PRASTIA",73],["102901737","MIFTAHUL ULUM",36],
-["102901737","MIFTAHUL ULUM",""],["3108550249","MUHAMAD FARUQ AL PAUJI",70],["112401972","NAJMA SITI NURKHOIRO",53],
-["107051606","PAHRI",83],["102604370","PAHRUL GUNAWAN",76],["95554850","Rafa Nur Rizqi Tri Anggara Putra",""],
-["95554850","RAFA NUR RIZQI TRI ANGGARA PUTRA",63],["101977302","REHAN MAULANA",53],["113430047","RESTU FAUZI NURSAMSI",66],
-["109051265","RIFKI ZAINUL IHSAN",63],["106910289","RISKYA NURLAELA",73],["101531146","RIZHAL ROHIMAT",76],
-["102044237","RIZWAN",66],["113608257","SAFITRI RAHMAWATI",66],["105480558","SILVI RISTIYANI",76],
-["105480558","SILVI RISTIYANI",""],["111818019","SITI NURFAZWA",73],["102763364","SONIA LESTARI",56],
-["102763364","SONIA LESTARI",""],["111741605","SULISTIAWATI",80],["109379107","YULIYANI",60]
+/* Data cadangan DKV bila Google Sheets tidak bisa dibaca */
+const SNAP_DKV=[
+["108054835","ACEP LUCKI PIRMANSYAH",63],["105072633","AGUNG SUPRIYANTO",20],["107587862","AI RASTI RAHMAWATI",60],["97303484","AJMI MUBAROK",56],
+["112370694","ALYN AYU ANANDA",66],["102173433","ANDIKA PUTRA",70],["102282946","ANGGI ANGGARA",60],["102736551","ARYA IHSAN MAULANA",""],
+["112798692","DEDE AZMI",70],["3117704306","EGI SUGIYANTO",""],["3111559177","FAIZ MAULANA",66],["104289728","FIKI ASRIANTO",66],
+["107095754","HUSNI MUBAROK",50],["3128054238","HUSNI MUBAROK",""],["103708177","Ihsan Nugraha",43],["108323425","IKLIMA AMALIYA FADHILAH",""],
+["109905783","IRHAM NUGRAHA",50],["115478068","M. ARIF PRASTIA",73],["102901737","MIFTAHUL ULUM",36],["3108550249","MUHAMAD FARUQ AL PAUJI",70],
+["112401972","NAJMA SITI NURKHOIRO",53],["107051606","PAHRI",83],["102604370","PAHRUL GUNAWAN",76],["95554850","RAFA NUR RIZQI TRI ANGGARA PUTRA",63],
+["101977302","REHAN MAULANA",53],["113430047","RESTU FAUZI NURSAMSI",66],["109051265","RIFKI ZAINUL IHSAN",63],["106910289","RISKYA NURLAELA",73],
+["101531146","RIZHAL ROHIMAT",76],["102044237","RIZWAN",66],["113608257","SAFITRI RAHMAWATI",66],["105480558","SILVI RISTIYANI",76],
+["111818019","SITI NURFAZWA",73],["102763364","SONIA LESTARI",56],["111741605","SULISTIAWATI",80],["109379107","YULIYANI",60]
 ];
 
-const TTD_QR = "data:image/png;base64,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";
+const TTD_QR="data:image/png;base64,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";
 
-const MISSIONS = [
-  ["Tentukan produk & pesan","Pilih produk UMKM (nyata/fiktif) atau tema reuse/recycle, tentukan target pasar dan pesan utama."],
-  ["Buat 2 sketsa manual","Minimal 2 alternatif di kertas (pensil/spidol): headline, ilustrasi, info produk, logo, kontak."],
-  ["Pilih 1 sketsa terbaik","Tandai sketsa terpilih sebagai dasar poster."],
-  ["Produksi poster","Gambar ulang dan beri warna, atau foto/pindai lalu olah digital (Canva/CorelDRAW/HP). Jaga komposisi, warna, keterbacaan."],
-  ["Cetak dan rapikan","Periksa teks dan tata letak, print di A4/A3, tempel di karton atau masukkan map."],
-  ["Tulis laporan 1 halaman","Alasan memilih produk, profesi terlibat, tahapan produksi, product life cycle, pesaing."]
-];
-const QUOTES = [
-  "Nilai hari ini bukan akhir. Perbaikan hari ini adalah awal cerita hebatmu.",
-  "Desainer hebat tidak lahir dari sekali jadi, tapi dari revisi yang berani.",
-  "Kamu tinggal selangkah lagi. Satu poster bisa mengubah segalanya!",
-  "Yang membedakan juara dan yang lain: mereka mau mencoba lagi."
-];
+/* ============ ISI TUGAS ============ */
+const MIS_DKV=[
+["Tentukan produk & pesan","Pilih produk UMKM (nyata/fiktif) atau tema reuse/recycle, tentukan target pasar dan pesan utama."],
+["Buat 2 sketsa manual","Minimal 2 alternatif di kertas (pensil/spidol): headline, ilustrasi, info produk, logo, kontak."],
+["Pilih 1 sketsa terbaik","Tandai sketsa terpilih sebagai dasar poster."],
+["Produksi poster","Gambar ulang dan beri warna, atau foto/pindai lalu olah digital (Canva/CorelDRAW/HP). Jaga komposisi, warna, keterbacaan."],
+["Cetak dan rapikan","Periksa teks dan tata letak, print di A4/A3, tempel di karton atau masukkan map."],
+["Tulis laporan 1 halaman","Alasan memilih produk, profesi terlibat, tahapan produksi, product life cycle, pesaing."]];
+
+const INF={
+DKV:{warna:"BIRU",tema:"Penerapan Teknologi Informasi & Kecerdasan Artifisial di Studio Desain Grafis / Percetakan Digital",unit:"Studio Desain Grafis / Percetakan Digital",p:[
+["Sistem Komputer","Kebutuhan perangkat keras (input seperti pen tablet/scanner, process CPU/RAM untuk desain, storage, output printer/monitor) serta sistem operasi yang digunakan."],
+["Jaringan Komputer","Rancangan jaringan lokal (LAN) antar-komputer desainer dan mesin cetak, perangkat (router/switch), topologi jaringan, serta keamanan web (HTTPS) saat mengirim file klien."],
+["Analisis Data","Contoh data pesanan desain/cetak selama 6 bulan, perhitungan rata-rata (mean) pesanan per bulan, serta penyajiannya dalam grafik garis atau grafik batang."],
+["Berpikir Komputasional","Pemecahan alur kerja pemesanan hingga cetak (dekomposisi) dalam bentuk flowchart dengan simbol percabangan (decision, misal: revisi desain ya/tidak)."],
+["Praktik CMD","Screenshot praktik pribadi di Command Prompt: membuat folder proyek klien (mkdir), melihat isi folder (dir), berpindah folder (cd), serta mengecek jaringan (ipconfig dan ping)."],
+["Etika Digital & AI","Pencegahan penipuan tautan palsu (phishing), pentingnya menghargai hak cipta/anti-plagiarisme aset desain, serta contoh pemanfaatan AI yang etis untuk ideasi desain."]]},
+APHP:{warna:"HIJAU",tema:"Penerapan Teknologi Informasi & Kecerdasan Artifisial di Unit Produksi & Pemasaran Olahan Pangan",unit:"Unit Produksi & Pemasaran Olahan Pangan",p:[
+["Sistem Komputer","Kebutuhan perangkat keras (input seperti barcode scanner/timbangan digital, process CPU/RAM, storage data stok, output printer label/struk) serta sistem operasi yang digunakan."],
+["Jaringan Komputer","Rancangan jaringan lokal (LAN) yang menghubungkan ruang produksi, gudang, dan kasir/admin, perangkat (router/switch), topologi jaringan, serta keamanan web (HTTPS) untuk transaksi daring."],
+["Analisis Data","Contoh data penjualan produk olahan pangan selama 6 bulan, perhitungan rata-rata (mean) penjualan bulanan, serta penyajiannya dalam grafik garis atau grafik batang."],
+["Berpikir Komputasional","Pemecahan alur kerja penerimaan bahan baku hingga pengemasan produk (dekomposisi) dalam bentuk flowchart dengan simbol percabangan (decision, misal: lolos uji kualitas/QC ya/tidak)."],
+["Praktik CMD","Screenshot praktik pribadi di Command Prompt: membuat folder laporan produksi (mkdir), melihat isi folder (dir), berpindah folder (cd), serta mengecek jaringan (ipconfig dan ping)."],
+["Etika Digital & AI","Pencegahan penipuan akun toko (phishing), pentingnya kejujuran informasi/anti-plagiarisme merek & kemasan produk, serta contoh pemanfaatan AI yang etis untuk promosi atau prediksi stok pangan."]]}
+};
+const QUOTES=["Nilai hari ini bukan akhir. Perbaikan hari ini adalah awal cerita hebatmu.","Desainer hebat tidak lahir dari sekali jadi, tapi dari revisi yang berani.","Kamu tinggal selangkah lagi. Satu tugas bisa mengubah segalanya!","Yang membedakan juara dan yang lain: mereka mau mencoba lagi."];
 
 /* ============ UTIL ============ */
-let students=[];
+let S=[];
 const $=id=>document.getElementById(id);
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const dateID=()=>new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+const kk=s=>/aphp/i.test(s.kelas||"")?"APHP":"DKV";
 
 function parseCSV(t){const rows=[];let row=[],cur="",q=false;
   for(let i=0;i<t.length;i++){const c=t[i];
@@ -226,183 +192,170 @@ function parseCSV(t){const rows=[];let row=[],cur="",q=false;
     else cur+=c}
   if(cur!==""||row.length){row.push(cur);rows.push(row)}return rows}
 
-function buildStudents(raw){const map=new Map();
-  raw.forEach(([nisn,nama,nilai])=>{nama=String(nama||"").trim();if(!nama)return;
-    const key=String(nisn||"").trim()||norm(nama);
-    const n=parseFloat(String(nilai).replace(",","."));const val=isNaN(n)?null:n;
-    const cur=map.get(key);
-    if(!cur)map.set(key,{nisn:String(nisn||"").trim(),nama,nilai:val});
-    else if(val!==null&&(cur.nilai===null||val>cur.nilai)){cur.nilai=val;cur.nama=nama}});
-  return [...map.values()]}
+/* gabungkan baris tiap mapel per siswa; baris ganda: ambil nilai tertinggi */
+function addRows(map,sub,rows){rows.forEach(([nisn,nama,kelas,nilai])=>{
+  nama=String(nama||"").trim();if(!nama)return;nisn=String(nisn||"").trim();
+  const key=nisn||norm(nama);let st=map.get(key);
+  if(!st){st={nisn,nama,kelas:"",sc:{}};map.set(key,st)}
+  if(kelas&&!st.kelas)st.kelas=String(kelas).trim();
+  const n=parseFloat(String(nilai).replace(",","."));const v=isNaN(n)?null:n;
+  if(!(sub in st.sc))st.sc[sub]=v;
+  else if(v!==null&&(st.sc[sub]===null||v>st.sc[sub])){st.sc[sub]=v;st.nama=nama}})}
+
+async function fetchSheet(id){
+  const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&sheet=Sheet1`,{cache:"no-store"});
+  if(!r.ok)throw 0;const rows=parseCSV(await r.text());const h=rows[0].map(norm);
+  const f=k=>h.findIndex(x=>x.includes(k)),iN=f("nisn"),iA=f("nama"),iK=f("kelas"),iV=f("nilai");
+  if(iA<0||iV<0)throw 0;
+  return rows.slice(1).map(r=>[iN>=0?r[iN]:"",r[iA],iK>=0?r[iK]:"",r[iV]])}
 
 async function loadData(){
-  const url=`https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1`;
-  try{
-    const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw 0;
-    const rows=parseCSV(await r.text());const h=rows[0].map(norm);
-    const iN=h.findIndex(x=>x.includes("nisn")),iA=h.findIndex(x=>x.includes("nama")),iV=h.findIndex(x=>x.includes("nilai"));
-    if(iA<0||iV<0)throw 0;
-    students=buildStudents(rows.slice(1).map(r=>[iN>=0?r[iN]:"",r[iA],r[iV]]));
-    if(!students.length)throw 0;
-    $("status").textContent=`Data langsung dari Google Sheets dimuat (${students.length} siswa).`;
-  }catch(e){
-    students=buildStudents(SNAPSHOT);
-    $("status").textContent=`Memakai data cadangan (${students.length} siswa).`;
-  }}
+  const map=new Map(),st=[];
+  for(const k of ["dkv","inf"]){
+    try{addRows(map,k,await fetchSheet(CONFIG.SUBJ[k].sheet));st.push(CONFIG.SUBJ[k].short+": langsung dari Sheets")}
+    catch(e){if(k==="dkv"){addRows(map,k,SNAP_DKV.map(r=>[r[0],r[1],"",r[2]]));st.push("DKV: data cadangan")}else st.push("Informatika: GAGAL dimuat")}}
+  S=[...map.values()];
+  $("status").textContent=`${S.length} siswa dimuat. ${st.join(" · ")}`}
 
 function search(q){const nq=norm(q);
-  const ex=students.filter(s=>norm(s.nama)===nq);if(ex.length)return ex;
+  const ex=S.filter(s=>norm(s.nama)===nq);if(ex.length)return ex;
   const tk=nq.split(" ").filter(Boolean);
-  return students.filter(s=>{const n=norm(s.nama);return tk.every(t=>n.includes(t))})}
+  return S.filter(s=>{const n=norm(s.nama);return tk.every(t=>n.includes(t))})}
 
 /* ============ EFEK ============ */
 const cv=$("fx"),cx=cv.getContext("2d");let parts=[],raf=null;
 function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
 addEventListener("resize",fit);fit();
-function confetti(n=160){
-  if(reduce)return;
-  const cols=["#5ee7ff","#ff4ecd","#ffd166","#2ee59d","#ffffff","#8f7bff"];
-  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,
-    vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,g:.28+Math.random()*.15,s:5+Math.random()*7,
-    r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:0});
+function confetti(n=160){if(reduce)return;
+  const cols=["#5ee7ff","#ff4ecd","#ffd166","#2ee59d","#fff","#8f7bff"];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,g:.28+Math.random()*.15,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%6],life:0});
   if(!raf)raf=requestAnimationFrame(tick)}
 function tick(){cx.clearRect(0,0,innerWidth,innerHeight);
   parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.life++;
     cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
   parts=parts.filter(p=>p.y<innerHeight+20&&p.life<260);
   if(parts.length)raf=requestAnimationFrame(tick);else{raf=null;cx.clearRect(0,0,innerWidth,innerHeight)}}
-
 function countTo(el,target,ms){return new Promise(res=>{
   if(reduce){el.textContent=target;return res()}
   const t0=performance.now();
-  (function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);
-    el.textContent=Math.round(target*e);
-    if(k<1)requestAnimationFrame(f);else res()})(t0)})}
+  (function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(target*e);if(k<1)requestAnimationFrame(f);else res()})(t0)})}
 
-/* ============ SUSPENSE ============ */
 async function suspense(){
   const lines=["Menghubungi data nilai...","Mencocokkan namamu...","Menghitung hasil PSAS...","Hampir selesai...","Hasilmu siap dibuka..."];
   $("result").innerHTML=`<div class="card scan"><div class="heart"></div><h2>MEMINDAI HASIL</h2><div class="line" id="ln"></div><div class="bar"><b id="pb"></b></div></div>`;
-  const total=reduce?300:3200,steps=lines.length;
-  for(let i=0;i<steps;i++){
-    $("ln").textContent=lines[i];$("pb").style.width=((i+1)/steps*100)+"%";
-    await sleep(total/steps)}
-}
+  const total=reduce?300:3000;
+  for(let i=0;i<lines.length;i++){$("ln").textContent=lines[i];$("pb").style.width=((i+1)/lines.length*100)+"%";await sleep(total/lines.length)}}
 
 /* ============ TAMPILAN HASIL ============ */
 function showPicker(list){
   $("result").innerHTML=`<div class="card"><div class="msg info">Ada ${list.length} nama yang mirip. Yang mana kamu?</div>`+
-    list.map((s,i)=>`<button class="pick" data-i="${i}">${esc(s.nama)}</button>`).join("")+`</div>`;
+    list.map((s,i)=>`<button class="pick" data-i="${i}">${esc(s.nama)}${s.kelas?" ("+esc(s.kelas)+")":""}</button>`).join("")+`</div>`;
   $("result").querySelectorAll(".pick").forEach(b=>b.onclick=()=>reveal(list[+b.dataset.i]))}
 
 async function reveal(s){
-  document.body.classList.remove("print-task","alert-bg");
+  document.body.classList.remove("alert-bg");
   await suspense();
-  if(s.nilai===null){
-    $("result").innerHTML=`<div class="card"><div class="msg info"><b>${esc(s.nama)}</b> ditemukan, tetapi nilainya belum diisi. Silakan tanya gurumu ya.</div></div>`;return}
-  const pass=s.nilai>=CONFIG.KKM;
-  const col=pass?"var(--ok)":"var(--bad)";
-  $("result").innerHTML=`<div class="card" id="out">
-    <div class="top noprint"><div><h2>${esc(s.nama)}</h2>${s.nisn?`<small>NISN ${esc(s.nisn)}</small>`:""}</div></div>
-    <div class="big noprint"><div class="count flick" id="cnt" style="color:${col}">0</div></div>
-    <div id="after"></div></div>`;
+  const subs=["dkv","inf"].filter(k=>k in s.sc);
+  if(!subs.length){$("result").innerHTML=`<div class="card"><div class="msg info"><b>${esc(s.nama)}</b> ditemukan, tetapi belum ada data nilainya. Silakan tanya gurumu ya.</div></div>`;return}
+  $("result").innerHTML=`<div class="card" id="out"><div class="top noprint"><div><h2>${esc(s.nama)}</h2><small>${s.nisn?"NISN "+esc(s.nisn):""}${s.kelas?" · "+esc(s.kelas):""}</small></div><button class="ghost" id="btnAgain">Cek nama lain</button></div>`+
+    subs.map(k=>`<section class="sub" id="sub-${k}"><h3 class="sh noprint">${esc(CONFIG.SUBJ[k].short)}</h3><div class="count noprint" id="c-${k}">0</div><div id="a-${k}"></div></section>`).join("")+`</div>`;
+  $("btnAgain").onclick=again;
   $("out").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
-  await countTo($("cnt"),s.nilai,reduce?10:2000);
-  $("cnt").classList.remove("flick");
-  await sleep(reduce?0:500);
-  pass?renderPass(s):renderFail(s);
+  await Promise.all(subs.map(async k=>{
+    const v=s.sc[k],el=$("c-"+k);
+    if(v===null){el.remove();$("a-"+k).innerHTML=`<div class="msg info noprint">Nilai ${esc(CONFIG.SUBJ[k].short)} belum diisi. Silakan tanya gurumu ya.</div>`;return}
+    const pass=v>=CONFIG.KKM;el.style.color=pass?"var(--ok)":"var(--bad)";
+    await countTo(el,v,reduce?10:2000);await sleep(reduce?0:400);
+    pass?renderPass(s,k,v):renderFail(s,k,v)}));
 }
 
-function renderPass(s){
+function doPrint(k){document.querySelectorAll(".sub").forEach(e=>e.classList.toggle("printing",e.id==="sub-"+k));window.print()}
+
+function renderPass(s,k,v){
   confetti(200);setTimeout(()=>confetti(120),700);
-  $("after").innerHTML=`
-  <div class="big noprint reveal"><span class="verdict ok">TUNTAS! LUAR BIASA!</span></div>
-  <p class="quote noprint">Kerja kerasmu terbayar. Ini sertifikat untukmu, simpan dan banggakan!</p>
-  <div class="actions noprint"><button id="btnPrint">Cetak / Simpan PDF Sertifikat</button><button class="ghost" id="btnAgain">Cek nama lain</button></div>
-  <div class="cert-wrap"><div class="cert">
-    <div class="school">${esc(CONFIG.SCHOOL)}</div>
-    <h3>SERTIFIKAT</h3><div style="font-style:italic">diberikan kepada</div>
+  const c=CONFIG.SUBJ[k];
+  $("a-"+k).innerHTML=`
+  <div class="big noprint"><span class="verdict ok">TUNTAS! LUAR BIASA!</span></div>
+  <p class="quote noprint">Kerja kerasmu terbayar. Ini sertifikat ${esc(c.short)} untukmu!</p>
+  <div class="actions noprint"><button id="p-${k}">Cetak / Simpan PDF Sertifikat</button></div>
+  <div class="cert"><div class="school">${esc(CONFIG.SCHOOL)}</div><h3>SERTIFIKAT</h3><div style="font-style:italic">diberikan kepada</div>
     <div class="name">${esc(s.nama)}</div>
-    <p>atas keberhasilannya menuntaskan mata pelajaran</p>
-    <p><b>${esc(CONFIG.SUBJECT)}</b></p>
-    <p>pada ${esc(CONFIG.EVENT)}</p>
-    <p class="nilai">dengan nilai ${s.nilai}</p>
-    <div class="signb"><div>${esc(CONFIG.CITY)}, ${dateID()}<br>Guru Mata Pelajaran<img class="qr" src="${TTD_QR}" alt="Tanda tangan digital (QR)"><div class="dsig">Ditandatangani secara digital<br>Pindai QR untuk verifikasi</div><b><u>${esc(CONFIG.TEACHER)}</u></b></div></div>
-  </div><div class="sweep"></div></div>`;
-  $("btnPrint").onclick=()=>window.print();
-  $("btnAgain").onclick=again;
-}
+    <p>atas keberhasilannya menuntaskan mata pelajaran</p><p><b>${esc(c.name)}</b></p>
+    <p>pada ${esc(CONFIG.EVENT)}</p><p class="nilai">dengan nilai ${v}</p>
+    <div class="signb"><div>${esc(CONFIG.CITY)}, ${dateID()}<br>${esc(c.teacher)}<img class="qr" src="${TTD_QR}" alt="Tanda tangan digital (QR)"><div class="dsig">Ditandatangani secara digital<br>Pindai QR untuk verifikasi</div><b><u>${esc(c.teacher)}</u></b></div></div></div>`;
+  $("p-"+k).onclick=()=>doPrint(k)}
 
-function renderFail(s){
+function renderFail(s,k,v){
   document.body.classList.add("alert-bg");
-  const gap=CONFIG.KKM-s.nilai;
-  const saved=loadSaved(s);
-  $("after").innerHTML=`
-  <div class="big noprint shake"><span class="verdict bad">MISI REMEDIAL DIBUKA</span></div>
-  <div class="gauge noprint"><div class="fill" id="gf"></div><div class="mark" style="left:${CONFIG.KKM}%"><span>Target ${CONFIG.KKM}</span></div></div>
-  <div class="gap noprint">Tinggal <b>${Math.ceil(gap)} poin</b> lagi menuju target. Kamu pasti bisa!</div>
+  const c=CONFIG.SUBJ[k],isInf=k==="inf",cl=INF[kk(s)];
+  const miss=isInf?cl.p.concat([["Susun, cetak, dan jilid makalah","Lengkapi sampul, kata pengantar, daftar isi, Bab I-III, daftar pustaka; cetak A4 dan jilid dengan sampul "+cl.warna+"."]]):MIS_DKV;
+  const due=isInf?"paling lambat <b>"+esc(CONFIG.DEADLINE_INF)+"</b>":"<b>sebelum rapor diserahkan ke wali kelas</b>";
+  const key="misi-"+k+"-"+(s.nisn||norm(s.nama));
+  let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+  $("a-"+k).innerHTML=`
+  <div class="big noprint"><span class="verdict bad">MISI REMEDIAL ${esc(c.short.toUpperCase())} DIBUKA</span></div>
+  <div class="gauge noprint"><div class="fill" id="gf-${k}"></div><div class="mark" style="left:${CONFIG.KKM}%"><span>Target ${CONFIG.KKM}</span></div></div>
+  <div class="gap noprint">Tinggal <b>${Math.ceil(CONFIG.KKM-v)} poin</b> lagi menuju target. Kamu pasti bisa!</div>
   <p class="quote noprint">"${QUOTES[Math.floor(Math.random()*QUOTES.length)]}"</p>
-  <div class="deadline noprint"><span class="ic">⏳</span><div><b>Waktu berjalan!</b> Selesaikan semua misi dan serahkan <b>sebelum rapor diserahkan ke wali kelas</b>.</div></div>
-
-  <div class="noprint"><b>Progres misi:</b> <span id="pt">0/${MISSIONS.length}</span>
-    <div class="prog"><b id="pg"></b></div>
-    <div id="ms">${MISSIONS.map((m,i)=>`<label class="mission" style="animation-delay:${i*.12}s"><input type="checkbox" data-i="${i}"><span><b class="t">Misi ${i+1}: ${esc(m[0])}</b><small>${esc(m[1])}</small></span></label>`).join("")}</div>
-    <div id="win"></div></div>
-
-  <div class="actions noprint"><button id="btnPrint">Cetak / Simpan PDF Tugas</button><button class="ghost" id="btnAgain">Cek nama lain</button></div>
-  <details class="noprint-summary" open><summary class="noprint">Lihat lembar tugas lengkap</summary>${taskPaper(s)}</details>`;
-  setTimeout(()=>{$("gf").style.width=Math.min(100,s.nilai)+"%"},150);
-  $("btnPrint").onclick=()=>{document.body.classList.add("print-task");window.print()};
-  $("btnAgain").onclick=again;
-  const boxes=[...document.querySelectorAll("#ms input")];
-  boxes.forEach((b,i)=>{b.checked=!!saved[i];b.onchange=()=>{save(s,boxes.map(x=>x.checked));update(true)}});
-  function update(celebrate){
+  <div class="deadline noprint"><span>⏳</span><div><b>Waktu berjalan!</b> Kumpulkan tugas ${due}.</div></div>
+  <div class="noprint"><b>Progres misi:</b> <span id="pt-${k}">0/${miss.length}</span><div class="prog"><b id="pg-${k}"></b></div>
+    <div id="ms-${k}">${miss.map((m,i)=>`<label class="mission"><input type="checkbox"><span><b class="t">Misi ${i+1}: ${esc(m[0])}</b><small>${esc(m[1])}</small></span></label>`).join("")}</div><div id="w-${k}"></div></div>
+  <div class="actions noprint"><button id="p-${k}">Cetak / Simpan PDF Tugas</button></div>
+  <details class="noprint" open><summary>Lihat lembar tugas lengkap</summary>${isInf?paperINF(s,v,cl):paperDKV(s,v)}</details>`;
+  setTimeout(()=>{$("gf-"+k).style.width=Math.min(100,v)+"%"},150);
+  $("p-"+k).onclick=()=>doPrint(k);
+  const boxes=[...document.querySelectorAll("#ms-"+k+" input")];
+  function upd(cel){
     boxes.forEach(b=>b.closest(".mission").classList.toggle("done",b.checked));
     const d=boxes.filter(b=>b.checked).length;
-    $("pt").textContent=d+"/"+boxes.length;$("pg").style.width=(d/boxes.length*100)+"%";
-    if(d===boxes.length){$("win").innerHTML=`<div class="msg info reveal" style="margin-top:10px;border-color:var(--ok)"><b>SEMUA MISI SELESAI!</b> Cetak hasilmu dan serahkan ke guru sebelum rapor diserahkan ke wali kelas.</div>`;if(celebrate)confetti(220)}
-    else $("win").innerHTML=""}
-  update(false);
-}
+    $("pt-"+k).textContent=d+"/"+boxes.length;$("pg-"+k).style.width=(d/boxes.length*100)+"%";
+    if(d===boxes.length){$("w-"+k).innerHTML=`<div class="msg info" style="margin-top:10px;border-color:var(--ok)"><b>SEMUA MISI SELESAI!</b> Cetak hasilmu dan serahkan ke guru ${isInf?"sebelum tanggal pengumpulan":"sebelum rapor diserahkan ke wali kelas"}.</div>`;if(cel)confetti(220)}
+    else $("w-"+k).innerHTML=""}
+  boxes.forEach((b,i)=>{b.checked=!!saved[i];b.onchange=()=>{try{localStorage.setItem(key,JSON.stringify(boxes.map(x=>x.checked)))}catch(e){}upd(true)}});
+  upd(false)}
 
-function taskPaper(s){return `<div class="paper">
-  <p style="margin:0 0 6px"><b>Nama:</b> ${esc(s.nama)} &nbsp; <b>Nilai PSAS:</b> ${s.nilai}</p>
+const sigBlock=t=>`<div class="sig"><div><div class="sp"></div>Siswa</div><div><img class="qr sm" src="${TTD_QR}" alt="Tanda tangan digital (QR)"><div class="dsig">Tanda tangan digital</div>${esc(t)}</div><div><div class="sp"></div>Wali Kelas</div></div>`;
+
+function paperDKV(s,v){return `<div class="paper">
+  <p style="margin:0 0 6px"><b>Nama:</b> ${esc(s.nama)} &nbsp; <b>Nilai PSAS DKV:</b> ${v}</p>
   <h2>TUGAS REMEDIAL DASAR-DASAR DKV</h2>
   <p><b>Pembuatan Poster Promosi: dari Sketsa Manual hingga Hasil Cetak</b></p>
   <p><b>Tujuan:</b> Siswa memahami proses produksi (praproduksi, produksi, pascaproduksi), kreativitas, dan technopreneur melalui pembuatan poster promosi.</p>
-  <h3>Ketentuan umum</h3>
-  <ul><li>Dikerjakan secara individu.</li><li>Tema: promosi produk UMKM (nyata atau fiktif), atau kampanye reuse/recycle.</li><li>Ukuran: A4 atau A3.</li></ul>
-  <h3>Tahap 1: Praproduksi (sketsa manual)</h3>
-  <ol><li>Tentukan produk/usaha, target pasar, dan pesan utama poster.</li><li>Buat minimal <b>2 alternatif sketsa manual</b> di kertas (pensil/spidol), lalu pilih satu sketsa terbaik.</li><li>Sketsa memuat: judul/headline, ilustrasi atau gambar utama, informasi produk, logo/identitas usaha, dan kontak.</li></ol>
-  <h3>Tahap 2: Produksi</h3>
-  <ol><li>Gambar ulang sketsa terpilih secara rapi di kertas lalu beri warna, <b>atau</b> pindai/foto sketsa dan olah menjadi desain digital (Canva/CorelDRAW/aplikasi HP).</li><li>Perhatikan komposisi, pemilihan warna, dan keterbacaan huruf.</li></ol>
-  <h3>Tahap 3: Pascaproduksi (finishing dan cetak)</h3>
-  <ol><li>Periksa kembali teks dan tata letak.</li><li><b>Cetak (print)</b> poster pada kertas sesuai ukuran.</li><li>Tempel hasil cetak pada karton atau kumpulkan dalam map.</li></ol>
-  <h3>Yang dikumpulkan</h3>
-  <ol><li>Sketsa manual (2 alternatif, satu ditandai terpilih)</li><li>Hasil cetak poster akhir</li><li>Laporan proses satu halaman: alasan memilih produk, profesi yang terlibat, tahapan produksi, posisi produk dalam product life cycle, dan pesaingnya</li></ol>
-  <h3>Penilaian</h3>
-  <table><tr><th>Aspek</th><th>Bobot</th></tr>
-  <tr><td>Sketsa manual (ide dan proses)</td><td>25%</td></tr>
-  <tr><td>Poster hasil cetak (kreativitas, komposisi, kerapian)</td><td>40%</td></tr>
-  <tr><td>Laporan proses</td><td>30%</td></tr>
-  <tr><td>Kedisiplinan (ketepatan waktu pengumpulan)</td><td>5%</td></tr></table>
-  <p><b>Batas penyerahan:</b> sebelum rapor diserahkan ke wali kelas.</p>
-  <div class="sig"><div><div class="sp"></div>Siswa</div><div><img class="qr sm" src="${TTD_QR}" alt="Tanda tangan digital (QR)"><div class="dsig">Tanda tangan digital</div>Guru Mata Pelajaran</div><div><div class="sp"></div>Wali Kelas</div></div>
-</div>`}
+  <h3>Ketentuan umum</h3><ul><li>Dikerjakan secara individu.</li><li>Tema: promosi produk UMKM (nyata atau fiktif), atau kampanye reuse/recycle.</li><li>Ukuran: A4 atau A3.</li></ul>
+  <h3>Tahap 1: Praproduksi (sketsa manual)</h3><ol><li>Tentukan produk/usaha, target pasar, dan pesan utama poster.</li><li>Buat minimal <b>2 alternatif sketsa manual</b> di kertas, lalu pilih satu sketsa terbaik.</li><li>Sketsa memuat: headline, ilustrasi utama, informasi produk, logo/identitas usaha, dan kontak.</li></ol>
+  <h3>Tahap 2: Produksi</h3><ol><li>Gambar ulang sketsa terpilih secara rapi lalu beri warna, <b>atau</b> pindai/foto sketsa dan olah menjadi desain digital (Canva/CorelDRAW/aplikasi HP).</li><li>Perhatikan komposisi, pemilihan warna, dan keterbacaan huruf.</li></ol>
+  <h3>Tahap 3: Pascaproduksi</h3><ol><li>Periksa kembali teks dan tata letak.</li><li><b>Cetak (print)</b> poster sesuai ukuran.</li><li>Tempel hasil cetak pada karton atau kumpulkan dalam map.</li></ol>
+  <h3>Yang dikumpulkan</h3><ol><li>Sketsa manual (2 alternatif, satu ditandai terpilih)</li><li>Hasil cetak poster akhir</li><li>Laporan proses satu halaman: alasan memilih produk, profesi yang terlibat, tahapan produksi, posisi produk dalam product life cycle, dan pesaingnya</li></ol>
+  <h3>Penilaian</h3><table><tr><th>Aspek</th><th>Bobot</th></tr><tr><td>Sketsa manual (ide dan proses)</td><td>25%</td></tr><tr><td>Poster hasil cetak</td><td>40%</td></tr><tr><td>Laporan proses</td><td>30%</td></tr><tr><td>Kedisiplinan</td><td>5%</td></tr></table>
+  <p><b>Batas penyerahan:</b> sebelum rapor diserahkan ke wali kelas.</p>${sigBlock(CONFIG.SUBJ.dkv.teacher)}</div>`}
 
-/* simpan progres misi di perangkat siswa (jika browser mengizinkan) */
-const sk=s=>"misi-dkv-"+(s.nisn||norm(s.nama));
-function loadSaved(s){try{return JSON.parse(localStorage.getItem(sk(s))||"[]")}catch(e){return[]}}
-function save(s,a){try{localStorage.setItem(sk(s),JSON.stringify(a))}catch(e){}}
+function paperINF(s,v,c){const K=kk(s);return `<div class="paper">
+  <p style="margin:0 0 6px"><b>Nama:</b> ${esc(s.nama)} &nbsp; <b>Kelas:</b> ${esc(s.kelas||"X "+K)} &nbsp; <b>Nilai PSAS Informatika:</b> ${v}</p>
+  <h2>LEMBAR TUGAS PROYEK INFORMATIKA (TUGAS PRIBADI)</h2>
+  <p>Kelas X ${K} (Fase E) – Tahun Pelajaran 2025/2026</p>
+  <p><b>Bentuk Tugas:</b> Makalah Individu (Pribadi / Mandiri)</p>
+  <p><b>Tema:</b> ${esc(c.tema)}</p>
+  <h3>A. Petunjuk pengerjaan</h3>
+  <p>Susunlah secara mandiri sebuah makalah studi kasus operasional pada ${esc(c.unit)} dengan membahas 6 poin wajib berikut:</p>
+  <ol>${c.p.map(x=>`<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>`).join("")}</ol>
+  <h3>B. Struktur & ketentuan cetak makalah</h3>
+  <ul><li><b>Susunan halaman:</b> Sampul (Cover), Kata Pengantar, Daftar Isi, Bab I Pendahuluan, Bab II Pembahasan (memuat 6 poin di atas), Bab III Penutup (Kesimpulan & Saran), dan Daftar Pustaka.</li>
+  <li><b>Format kertas:</b> A4; margin kiri 4 cm, atas 3 cm, kanan 3 cm, bawah 3 cm.</li>
+  <li><b>Huruf & spasi:</b> Times New Roman 12 pt, spasi 1,5, rata kanan-kiri (Justify).</li>
+  <li><b>Jumlah halaman:</b> minimal 5 halaman (tidak termasuk sampul dan daftar pustaka).</li>
+  <li><b>Pengumpulan:</b> dicetak (print) dan dijilid dengan sampul warna <b>${c.warna}</b>, dikumpulkan paling lambat pada <b>${esc(CONFIG.DEADLINE_INF)}</b>.</li></ul>
+  <h3>C. Kriteria penilaian</h3>
+  <table><tr><th>Aspek</th><th>Bobot</th></tr><tr><td>Kelengkapan & ketepatan konsep materi</td><td>35%</td></tr><tr><td>Relevansi studi kasus ${K}</td><td>25%</td></tr><tr><td>Bukti praktik: grafik, flowchart, screenshot CMD</td><td>20%</td></tr><tr><td>Kerapian tata tulis & orisinalitas/mandiri</td><td>20%</td></tr></table>
+  ${sigBlock(CONFIG.SUBJ.inf.teacher)}</div>`}
 
-function again(){document.body.classList.remove("alert-bg","print-task");$("result").innerHTML="";$("nama").value="";window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});$("nama").focus()}
+function again(){document.body.classList.remove("alert-bg");$("result").innerHTML="";$("nama").value="";window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});$("nama").focus()}
 
 /* ============ FORM ============ */
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();
   const q=$("nama").value.trim();if(norm(q).length<3)return;
   const found=search(q);
-  if(!found.length){$("result").innerHTML=`<div class="card"><div class="msg">Nama "<b>${esc(q)}</b>" tidak ditemukan. Periksa ejaan nama lengkapmu atau tanya gurumu.</div></div>`}
+  if(!found.length)$("result").innerHTML=`<div class="card"><div class="msg">Nama "<b>${esc(q)}</b>" tidak ditemukan. Periksa ejaan nama lengkapmu atau tanya gurumu.</div></div>`;
   else if(found.length===1){$("btn").disabled=true;await reveal(found[0]);$("btn").disabled=false}
   else showPicker(found)});
 
